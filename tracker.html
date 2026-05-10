@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ASLC Tracker">
+<meta name="application-name" content="ASLC Tracker">
+<meta name="theme-color" content="#1B3B44">
+<link rel="manifest" id="manifest-placeholder">
+<title>ASLC Tracker | Doane University</title>
+<style>
+:root{--dark:#1B3B44;--teal:#007474;--gold:#B8860B;--light:#f5f5f3;--white:#fff;--border:#ddd;--text:#1a1a1a;--muted:#666;--focus-bg:#fff8f5;--focus-border:#f5c4b3;--focus-accent:#c0441e;--str-bg:#e0f2ea;--str-accent:#0a6642;--radius:10px;--shadow:0 2px 8px rgba(0,0,0,0.08)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Georgia,serif;font-size:15px;color:var(--text);background:var(--light);min-height:100vh;padding-bottom:80px}
+/* NAV */
+.top-bar{background:var(--dark);color:#fff;padding:12px 16px 10px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.top-bar-title{font-size:15px;font-weight:700;letter-spacing:0.01em}
+.top-bar-sub{font-size:10px;opacity:0.65;margin-top:1px}
+.url-pill{background:rgba(255,255,255,0.12);border-radius:20px;padding:3px 10px;font-size:10px;opacity:0.8;font-family:monospace;letter-spacing:0.02em}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--white);border-top:1px solid var(--border);display:flex;z-index:100;padding-bottom:env(safe-area-inset-bottom)}
+.nav-btn{flex:1;padding:10px 4px 8px;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--muted);font-family:inherit;transition:color 0.15s}
+.nav-btn.active{color:var(--dark)}
+.nav-btn .nav-icon{font-size:20px;line-height:1}
+.nav-btn.active .nav-icon{font-weight:700}
+/* PAGES */
+.page{display:none;padding:16px}
+.page.active{display:block}
+/* CARDS */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px}
+.card-title{font-size:13px;font-weight:700;color:var(--dark);margin-bottom:2px}
+.card-sub{font-size:12px;color:var(--muted)}
+/* SETUP PAGE */
+.setup-header{background:var(--dark);color:#fff;border-radius:var(--radius);padding:16px;margin-bottom:16px}
+.setup-header h2{font-size:16px;font-weight:700;margin-bottom:4px}
+.setup-header p{font-size:12px;opacity:0.8;line-height:1.5}
+.comp-item{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-bottom:8px;display:flex;align-items:flex-start;gap:12px;cursor:pointer;transition:border-color 0.15s}
+.comp-item.focus-area{border-color:var(--focus-accent);background:var(--focus-bg)}
+.comp-item.focus-area .comp-badge{background:var(--focus-accent);color:#fff}
+.comp-check{width:22px;height:22px;border:2px solid var(--border);border-radius:50%;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:12px;transition:all 0.15s}
+.comp-item.focus-area .comp-check{background:var(--focus-accent);border-color:var(--focus-accent);color:#fff}
+.comp-info{flex:1}
+.comp-name{font-size:13px;font-weight:700;color:var(--text)}
+.comp-def{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.4}
+.comp-badge{font-size:9px;padding:2px 6px;border-radius:4px;font-weight:700;background:#eee;color:#888;margin-top:4px;display:inline-block}
+.focus-limit-note{font-size:12px;color:var(--focus-accent);text-align:center;padding:8px;display:none}
+.focus-limit-note.show{display:block}
+/* LOG PAGE */
+.log-form{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:16px}
+.log-form label{font-size:12px;font-weight:700;color:var(--dark);display:block;margin-bottom:6px}
+.log-form select,.log-form textarea,.log-form input[type=text]{width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:14px;font-family:inherit;background:var(--white);color:var(--text);margin-bottom:12px;appearance:none;-webkit-appearance:none}
+.log-form textarea{height:80px;resize:none;line-height:1.5}
+.log-form select:focus,.log-form textarea:focus{outline:2px solid var(--teal);outline-offset:0;border-color:var(--teal)}
+.btn-log{width:100%;background:var(--dark);color:#fff;border:none;border-radius:8px;padding:13px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}
+.btn-log:active{opacity:0.85}
+.focus-tag{font-size:10px;padding:2px 7px;border-radius:4px;font-weight:700;background:var(--focus-bg);color:var(--focus-accent);margin-left:6px;vertical-align:middle}
+.recent-entries{margin-top:4px}
+.entry-item{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-bottom:8px}
+.entry-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:4px}
+.entry-comp{font-size:13px;font-weight:700;color:var(--dark)}
+.entry-time{font-size:11px;color:var(--muted);white-space:nowrap}
+.entry-note{font-size:13px;color:#333;line-height:1.5}
+.entry-delete{background:none;border:none;color:#ccc;font-size:16px;cursor:pointer;padding:0 0 0 6px;flex-shrink:0}
+.entry-delete:hover{color:#c0441e}
+.section-label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px}
+/* STATS PAGE */
+.period-toggle{display:flex;gap:6px;margin-bottom:16px}
+.period-btn{flex:1;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--white);font-size:13px;font-family:inherit;cursor:pointer;font-weight:700;color:var(--muted)}
+.period-btn.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+.stat-bar-wrap{margin-bottom:10px}
+.stat-bar-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+.stat-bar-name{font-size:12px;color:var(--text);font-weight:700}
+.stat-bar-count{font-size:12px;font-weight:700;color:var(--dark)}
+.stat-bar-bg{background:#e8e8e8;border-radius:4px;height:10px;width:100%;overflow:hidden}
+.stat-bar-fg{height:100%;border-radius:4px;transition:width 0.4s}
+.reflection-area{margin-top:20px}
+.reflection-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px}
+.reflection-week{font-size:13px;font-weight:700;color:var(--dark);margin-bottom:8px}
+.reflection-textarea{width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px;font-family:inherit;height:90px;resize:none;line-height:1.5;background:var(--light)}
+.reflection-textarea:focus{outline:2px solid var(--teal);border-color:var(--teal)}
+.btn-save-ref{background:var(--teal);color:#fff;border:none;border-radius:6px;padding:8px 18px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:6px}
+.trend-section{margin-bottom:20px}
+.trend-label{font-size:13px;font-weight:700;color:var(--dark);margin-bottom:8px}
+.trend-grid{display:flex;gap:4px;align-items:flex-end;height:60px}
+.trend-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px}
+.trend-bar{width:100%;border-radius:3px 3px 0 0;min-height:2px;background:var(--dark)}
+.trend-bar.focus{background:var(--focus-accent)}
+.trend-week-lbl{font-size:9px;color:var(--muted)}
+.empty-state{text-align:center;padding:32px 16px;color:var(--muted);font-size:13px}
+.empty-icon{font-size:36px;margin-bottom:8px}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.summary-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:12px;text-align:center}
+.summary-num{font-size:28px;font-weight:700;color:var(--dark)}
+.summary-lbl{font-size:11px;color:var(--muted);margin-top:2px}
+/* TOAST */
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#1B3B44;color:#fff;border-radius:20px;padding:10px 20px;font-size:13px;font-weight:700;z-index:999;opacity:0;transition:opacity 0.2s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
+/* FOCUS HIGHLIGHT IN SELECT */
+option.focus-opt{font-weight:700}
+@media(min-width:600px){
+  body{max-width:520px;margin:0 auto;box-shadow:0 0 40px rgba(0,0,0,0.12)}
+  .bottom-nav{max-width:520px;left:50%;transform:translateX(-50%)}
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div>
+    <div class="top-bar-title">ASLC Tracker</div>
+    <div class="top-bar-sub">Doane University &nbsp;&middot;&nbsp; Dr. Charlena Miller</div>
+  </div>
+  <div class="url-pill">aslc.doane.edu/tracker</div>
+</div>
+
+<!-- PAGES -->
+<div id="page-setup" class="page active">
+  <div class="setup-header">
+    <h2>Set up your tracker</h2>
+    <p>Select your two development focus competencies. All 11 will be available for logging, but your focus areas are highlighted throughout the app.</p>
+  </div>
+  <p class="section-label">Tap to mark your two focus areas</p>
+  <div id="comp-list"></div>
+  <div class="focus-limit-note" id="focus-limit-note">You have selected your two focus areas. Tap one to remove it before selecting another.</div>
+</div>
+
+<div id="page-log" class="page">
+  <div class="log-form">
+    <label for="log-comp">Competency</label>
+    <select id="log-comp"></select>
+    <label for="log-note">Brief note <span style="font-weight:400;color:var(--muted)">(what happened?)</span></label>
+    <textarea id="log-note" placeholder="Describe the moment you demonstrated this competency..."></textarea>
+    <button class="btn-log" onclick="saveEntry()">Log this moment</button>
+  </div>
+  <p class="section-label">Recent entries</p>
+  <div id="recent-list"></div>
+</div>
+
+<div id="page-stats" class="page">
+  <div class="period-toggle">
+    <button class="period-btn active" onclick="setPeriod('week',this)">This week</button>
+    <button class="period-btn" onclick="setPeriod('month',this)">This month</button>
+    <button class="period-btn" onclick="setPeriod('all',this)">All time</button>
+  </div>
+  <div class="summary-grid" id="summary-grid"></div>
+  <p class="section-label">Competency activity</p>
+  <div id="stat-bars"></div>
+  <div class="trend-section" id="trend-section">
+    <p class="section-label" style="margin-top:16px">Weekly trend</p>
+    <div class="trend-label" id="trend-title">Logged moments by week</div>
+    <div class="trend-grid" id="trend-grid"></div>
+  </div>
+  <div class="reflection-area">
+    <p class="section-label" style="margin-top:16px">Weekly reflections</p>
+    <div id="reflection-cards"></div>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="showPage('setup',this)">
+    <span class="nav-icon">&#9881;</span>
+    <span>Setup</span>
+  </button>
+  <button class="nav-btn" onclick="showPage('log',this)">
+    <span class="nav-icon">&#43;&#9711;</span>
+    <span>Log</span>
+  </button>
+  <button class="nav-btn" onclick="showPage('stats',this)">
+    <span class="nav-icon">&#9636;</span>
+    <span>Progress</span>
+  </button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var COMPS=[
+  {id:'sa',nm:'Self-Awareness / Internal Moral Processing',df:'Understanding one\'s values, motives, feelings, and thoughts.'},
+  {id:'up',nm:'Unbiased Processing',df:'Includes relevant knowledge and experience in decision making without distorting evidence.'},
+  {id:'hu',nm:'Humility',df:'Knowing one\'s limitations and acceptance of mistakes.'},
+  {id:'co',nm:'Courage',df:'Daring to take risks and challenging conventional models of wisdom.'},
+  {id:'au',nm:'Authentic Behavior / Authenticity',df:'Presenting one\'s genuine self and acting in alignment with one\'s values.'},
+  {id:'ar',nm:'Authentic Relational Orientation',df:'Active process of disclosure and development of trust-based relationships.'},
+  {id:'em',nm:'Empowerment',df:'Fostering and encouraging others\u2019 development and believing in each individual\'s value.'},
+  {id:'ac',nm:'Accountability',df:'Setting clear expectations and holding others and oneself to account for controllable behavior and outcomes.'},
+  {id:'sb',nm:'Standing Back',df:'Giving priority to others\u2019 interests and providing support and credit.'},
+  {id:'ia',nm:'Interpersonal Acceptance',df:'Empathy and understanding where people come from.'},
+  {id:'st',nm:'Stewardship',df:'Focusing on the common good above self-interest and acting as a role model.'}
+];
+
+// STATE — stored in memory (no localStorage)
+var state={
+  focusIds:[],
+  entries:[],      // {id, compId, note, ts}
+  reflections:{}   // weekKey -> text
+};
+
+var currentPeriod='week';
+
+// ── MANIFEST (inline for add-to-homescreen icon) ──
+(function(){
+  var manifest={
+    name:'ASLC Tracker',
+    short_name:'ASLC',
+    start_url:'.',
+    display:'standalone',
+    background_color:'#1B3B44',
+    theme_color:'#1B3B44',
+    icons:[{
+      src:'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" fill="%231B3B44" rx="40"/><text x="96" y="130" font-size="110" text-anchor="middle" fill="%23fff" font-family="Georgia,serif" font-weight="700">A</text></svg>',
+      sizes:'192x192',
+      type:'image/svg+xml'
+    }]
+  };
+  var blob=new Blob([JSON.stringify(manifest)],{type:'application/json'});
+  var url=URL.createObjectURL(blob);
+  document.getElementById('manifest-placeholder').href=url;
+  document.getElementById('manifest-placeholder').rel='manifest';
+})();
+
+// ── BUILD SETUP ──
+function buildSetup(){
+  var cl=document.getElementById('comp-list');
+  cl.innerHTML='';
+  COMPS.forEach(function(c){
+    var isFocus=state.focusIds.indexOf(c.id)!==-1;
+    var div=document.createElement('div');
+    div.className='comp-item'+(isFocus?' focus-area':'');
+    div.id='ci-'+c.id;
+    div.onclick=function(){toggleFocus(c.id);};
+    div.innerHTML='<div class="comp-check">'+(isFocus?'&#10003;':'')+'</div>'
+      +'<div class="comp-info">'
+      +'<div class="comp-name">'+c.nm+'</div>'
+      +'<div class="comp-def">'+c.df+'</div>'
+      +(isFocus?'<span class="comp-badge">Development focus</span>':'')
+      +'</div>';
+    cl.appendChild(div);
+  });
+  var note=document.getElementById('focus-limit-note');
+  note.className='focus-limit-note'+(state.focusIds.length>=2?' show':'');
+}
+
+function toggleFocus(cid){
+  var idx=state.focusIds.indexOf(cid);
+  if(idx!==-1){
+    state.focusIds.splice(idx,1);
+  } else {
+    if(state.focusIds.length>=2){showToast('Remove a focus area first.');return;}
+    state.focusIds.push(cid);
+  }
+  buildSetup();
+  buildLogSelect();
+}
+
+// ── BUILD LOG ──
+function buildLogSelect(){
+  var sel=document.getElementById('log-comp');
+  sel.innerHTML='';
+  COMPS.forEach(function(c){
+    var isFocus=state.focusIds.indexOf(c.id)!==-1;
+    var opt=document.createElement('option');
+    opt.value=c.id;
+    opt.textContent=(isFocus?'★ ':'')+c.nm+(isFocus?' (focus)':'');
+    if(isFocus)opt.className='focus-opt';
+    sel.appendChild(opt);
+  });
+}
+
+function saveEntry(){
+  var cid=document.getElementById('log-comp').value;
+  var note=document.getElementById('log-note').value.trim();
+  if(!cid){showToast('Select a competency.');return;}
+  var entry={id:Date.now(),compId:cid,note:note,ts:new Date().toISOString()};
+  state.entries.unshift(entry);
+  document.getElementById('log-note').value='';
+  buildRecentList();
+  showToast('Moment logged!');
+}
+
+function buildRecentList(){
+  var el=document.getElementById('recent-list');
+  var recent=state.entries.slice(0,10);
+  if(recent.length===0){
+    el.innerHTML='<div class="empty-state"><div class="empty-icon">&#128221;</div>No entries yet. Log your first moment above.</div>';
+    return;
+  }
+  el.innerHTML='';
+  recent.forEach(function(e){
+    var comp=COMPS.filter(function(c){return c.id===e.compId;})[0];
+    var isFocus=state.focusIds.indexOf(e.compId)!==-1;
+    var dt=new Date(e.ts);
+    var timeStr=dt.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' '+dt.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+    var div=document.createElement('div');
+    div.className='entry-item';
+    div.innerHTML='<div class="entry-top">'
+      +'<div class="entry-comp">'+(comp?comp.nm:'Unknown')+(isFocus?'<span class="focus-tag">focus</span>':'')+'</div>'
+      +'<div style="display:flex;align-items:center;gap:6px;">'
+      +'<span class="entry-time">'+timeStr+'</span>'
+      +'<button class="entry-delete" onclick="deleteEntry('+e.id+')" aria-label="Delete entry">&#10005;</button>'
+      +'</div></div>'
+      +(e.note?'<div class="entry-note">'+escHtml(e.note)+'</div>':'');
+    el.appendChild(div);
+  });
+}
+
+function deleteEntry(eid){
+  state.entries=state.entries.filter(function(e){return e.id!==eid;});
+  buildRecentList();
+  if(currentPeriod)buildStats();
+}
+
+// ── STATS ──
+function setPeriod(p,btn){
+  currentPeriod=p;
+  document.querySelectorAll('.period-btn').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+  buildStats();
+}
+
+function filterEntries(p){
+  var now=new Date();
+  return state.entries.filter(function(e){
+    var d=new Date(e.ts);
+    if(p==='week'){
+      var start=new Date(now);
+      start.setDate(now.getDate()-now.getDay());
+      start.setHours(0,0,0,0);
+      return d>=start;
+    }
+    if(p==='month'){
+      return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();
+    }
+    return true;
+  });
+}
+
+function buildStats(){
+  var entries=filterEntries(currentPeriod);
+  // Summary grid
+  var totalFocus=entries.filter(function(e){return state.focusIds.indexOf(e.compId)!==-1;}).length;
+  var sg=document.getElementById('summary-grid');
+  sg.innerHTML='<div class="summary-card"><div class="summary-num">'+entries.length+'</div><div class="summary-lbl">Total moments</div></div>'
+    +'<div class="summary-card"><div class="summary-num" style="color:var(--focus-accent)">'+totalFocus+'</div><div class="summary-lbl">Focus area moments</div></div>';
+
+  // Bars
+  var counts={};
+  COMPS.forEach(function(c){counts[c.id]=0;});
+  entries.forEach(function(e){if(counts[e.compId]!==undefined)counts[e.compId]++;});
+  var maxCount=Math.max.apply(null,COMPS.map(function(c){return counts[c.id];}));
+  var bars=document.getElementById('stat-bars');
+  if(entries.length===0){
+    bars.innerHTML='<div class="empty-state"><div class="empty-icon">&#128200;</div>No entries for this period yet.</div>';
+  } else {
+    bars.innerHTML='';
+    var sorted=COMPS.slice().sort(function(a,b){return counts[b.id]-counts[a.id];});
+    sorted.forEach(function(c){
+      var isFocus=state.focusIds.indexOf(c.id)!==-1;
+      var pct=maxCount>0?Math.round((counts[c.id]/maxCount)*100):0;
+      var barColor=isFocus?'var(--focus-accent)':'var(--dark)';
+      var wrap=document.createElement('div');
+      wrap.className='stat-bar-wrap';
+      wrap.innerHTML='<div class="stat-bar-label">'
+        +'<span class="stat-bar-name">'+c.nm+(isFocus?' &#9733;':'')+'</span>'
+        +'<span class="stat-bar-count">'+counts[c.id]+'</span>'
+        +'</div>'
+        +'<div class="stat-bar-bg"><div class="stat-bar-fg" style="width:'+pct+'%;background:'+barColor+';"></div></div>';
+      bars.appendChild(wrap);
+    });
+  }
+
+  // Trend (last 6 weeks)
+  buildTrend();
+
+  // Reflections
+  buildReflections();
+}
+
+function getWeekKey(d){
+  var dt=new Date(d);
+  dt.setHours(0,0,0,0);
+  dt.setDate(dt.getDate()-dt.getDay());
+  return dt.toISOString().slice(0,10);
+}
+
+function buildTrend(){
+  var weeks=[];
+  var now=new Date();
+  for(var i=5;i>=0;i--){
+    var d=new Date(now);
+    d.setDate(now.getDate()-now.getDay()-i*7);
+    d.setHours(0,0,0,0);
+    var key=d.toISOString().slice(0,10);
+    var end=new Date(d);end.setDate(d.getDate()+7);
+    var cnt=state.entries.filter(function(e){var dt=new Date(e.ts);return dt>=d&&dt<end;}).length;
+    var lbl=(d.getMonth()+1)+'/'+(d.getDate());
+    weeks.push({key:key,cnt:cnt,lbl:lbl});
+  }
+  var maxW=Math.max.apply(null,weeks.map(function(w){return w.cnt;}))||1;
+  var tg=document.getElementById('trend-grid');
+  tg.innerHTML='';
+  weeks.forEach(function(w){
+    var ht=Math.max(4,Math.round((w.cnt/maxW)*56));
+    var isCurrentWeek=w.key===getWeekKey(new Date());
+    var wrap=document.createElement('div');
+    wrap.className='trend-bar-wrap';
+    wrap.innerHTML='<div class="trend-bar'+(isCurrentWeek?' focus':'')+'" style="height:'+ht+'px;" title="'+w.cnt+' entries"></div>'
+      +'<div class="trend-week-lbl">'+w.lbl+'</div>';
+    tg.appendChild(wrap);
+  });
+}
+
+function buildReflections(){
+  var rc=document.getElementById('reflection-cards');
+  rc.innerHTML='';
+  var weeks=[];
+  var now=new Date();
+  for(var i=0;i<4;i++){
+    var d=new Date(now);
+    d.setDate(now.getDate()-now.getDay()-i*7);
+    d.setHours(0,0,0,0);
+    var key=d.toISOString().slice(0,10);
+    var end=new Date(d);end.setDate(d.getDate()+7);
+    var cnt=state.entries.filter(function(e){var dt=new Date(e.ts);return dt>=d&&dt<end;}).length;
+    var lbl='Week of '+(d.getMonth()+1)+'/'+(d.getDate())+'/'+d.getFullYear()+' ('+cnt+' moment'+(cnt!==1?'s':'')+' logged)';
+    weeks.push({key:key,lbl:lbl});
+  }
+  weeks.forEach(function(w){
+    var card=document.createElement('div');
+    card.className='reflection-card';
+    var saved=state.reflections[w.key]||'';
+    card.innerHTML='<div class="reflection-week">'+w.lbl+'</div>'
+      +'<textarea class="reflection-textarea" id="ref-'+w.key+'" placeholder="What did you notice about your leadership practice this week? What will you focus on next week?">'+(escHtml(saved))+'</textarea>'
+      +'<button class="btn-save-ref" onclick="saveReflection(\''+w.key+'\')">Save reflection</button>';
+    rc.appendChild(card);
+  });
+}
+
+function saveReflection(key){
+  var ta=document.getElementById('ref-'+key);
+  if(ta)state.reflections[key]=ta.value;
+  showToast('Reflection saved.');
+}
+
+// ── UTILITIES ──
+function escHtml(str){
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function showToast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show');},2000);
+}
+
+function showPage(pg,btn){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.nav-btn').forEach(function(b){b.classList.remove('active');});
+  document.getElementById('page-'+pg).classList.add('active');
+  btn.classList.add('active');
+  if(pg==='log'){buildRecentList();}
+  if(pg==='stats'){buildStats();}
+}
+
+// ── INIT ──
+buildSetup();
+buildLogSelect();
+buildRecentList();
+buildStats();
+</script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASLC Self-Assessment | Doane University</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;font-size:15px;color:#1a1a1a;background:#f5f5f3;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:2rem 1rem 4rem}
+.page-header{border-bottom:2px solid #1B3B44;padding-bottom:1rem;margin-bottom:2rem}
+.page-header h1{font-size:20px;font-weight:700;color:#1B3B44;margin-bottom:2px}
+.page-header p{font-size:13px;color:#555}
+.name-row{background:#fff;border:1px solid #ddd;border-radius:8px;padding:1rem 1.25rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:12px}
+.name-row label{font-size:14px;color:#1B3B44;font-weight:700;white-space:nowrap}
+.name-row input{flex:1;border:1px solid #ccc;border-radius:6px;padding:8px 12px;font-size:14px;font-family:Georgia,serif}
+.instr{background:#eef5f5;border-left:4px solid #1B3B44;border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin-bottom:2rem;font-size:13px;color:#333;line-height:1.7}
+.section{background:#fff;border:1px solid #ddd;border-radius:8px;margin-bottom:1.25rem;overflow:hidden}
+.sec-head{background:#1B3B44;color:#fff;padding:0.75rem 1.25rem;display:flex;align-items:baseline;gap:10px}
+.sec-num{font-size:12px;opacity:0.7}
+.sec-title{font-size:14px;font-weight:700}
+.sec-def{font-size:12px;padding:0.6rem 1.25rem;background:#f0f7f7;color:#1B3B44;border-bottom:1px solid #ddd}
+.scale-hdr{display:grid;grid-template-columns:1fr repeat(5,60px);gap:4px;padding:0.5rem 1.25rem 0.25rem;background:#fafafa;border-bottom:1px solid #eee}
+.scale-hdr span{font-size:10px;color:#888;text-align:center;line-height:1.3}
+.item-row{display:grid;grid-template-columns:1fr repeat(5,60px);gap:4px;align-items:center;padding:7px 1.25rem;border-top:1px solid #f0f0f0}
+.item-row:hover{background:#fafafa}
+.item-txt{font-size:13px;color:#222;line-height:1.4;padding-right:8px}
+.item-row input[type=radio]{margin:0 auto;display:block;cursor:pointer;width:16px;height:16px;accent-color:#1B3B44}
+.score-row{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:0.6rem 1.25rem;background:#fafafa;border-top:1px solid #eee}
+.score-lbl{font-size:12px;color:#888}
+.score-val{font-size:17px;font-weight:700;color:#1B3B44;min-width:36px;text-align:right}
+.score-val.blank{color:#ccc}
+.action-row{display:flex;gap:10px;margin-top:2rem;flex-wrap:wrap}
+.btn-primary{background:#1B3B44;color:#fff;border:none;padding:10px 28px;border-radius:6px;font-size:14px;font-family:Georgia,serif;cursor:pointer;font-weight:700}
+.btn-primary:hover{background:#142d35}
+.btn-sec{background:#fff;color:#1B3B44;border:1px solid #1B3B44;padding:10px 28px;border-radius:6px;font-size:14px;font-family:Georgia,serif;cursor:pointer}
+.warn{background:#fff3cd;border:1px solid #f5c842;border-radius:6px;padding:10px 14px;font-size:13px;color:#7a5800;margin-top:12px;display:none}
+.results{display:none;margin-top:2.5rem}
+.results.show{display:block}
+.results-hdr{font-size:18px;font-weight:700;color:#1B3B44;margin-bottom:4px}
+.results-sub{font-size:13px;color:#555;margin-bottom:1.5rem}
+.rank-item{display:flex;align-items:center;gap:10px;padding:9px 1rem;background:#fff;border:1px solid #ddd;border-radius:6px;margin-bottom:6px}
+.rank-n{font-size:12px;color:#888;min-width:20px}
+.rank-name{font-size:13px;color:#1a1a1a;flex:1}
+.rank-bar-bg{width:160px;height:6px;background:#e8e8e8;border-radius:3px;overflow:hidden;flex-shrink:0}
+.rank-bar-fg{height:100%;border-radius:3px}
+.rank-score{font-size:14px;font-weight:700;color:#1B3B44;min-width:34px;text-align:right}
+.bdg{font-size:10px;padding:2px 7px;border-radius:4px;font-weight:700;white-space:nowrap}
+.bdg-str{background:#e0f2ea;color:#0a5c38}
+.bdg-dev{background:#fde8e0;color:#8b2500}
+.focus-box{background:#fff8f5;border:1px solid #f5c4b3;border-radius:8px;padding:1.25rem;margin-top:1.25rem}
+.focus-title{font-size:14px;font-weight:700;color:#8b2500;margin-bottom:10px}
+.focus-item{display:flex;gap:10px;margin-bottom:8px;align-items:flex-start}
+.focus-num{width:22px;height:22px;border-radius:50%;background:#e07050;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.focus-text strong{font-size:13px;font-weight:700;color:#1a1a1a;display:block}
+.focus-text span{font-size:12px;color:#666}
+.rpt-btn{background:#007474;color:#fff;border:none;padding:11px 32px;border-radius:6px;font-size:14px;font-family:Georgia,serif;cursor:pointer;font-weight:700;margin-top:1rem;display:inline-block;text-decoration:none}
+.rpt-btn:hover{background:#005a5a}
+.tracker-btn{background:#1B3B44;color:#fff;border:none;padding:11px 32px;border-radius:6px;font-size:14px;font-family:Georgia,serif;cursor:pointer;font-weight:700;margin-top:10px;display:inline-block;text-decoration:none;width:100%;text-align:center}
+.tracker-btn:hover{background:#142d35}
+.handoff-box{background:#eef5f5;border:1px solid #007474;border-radius:8px;padding:1.25rem;margin-top:1.25rem}
+.handoff-title{font-size:14px;font-weight:700;color:#007474;margin-bottom:6px}
+.handoff-sub{font-size:12px;color:#444;margin-bottom:12px;line-height:1.5}
+.rpt-hint{font-size:12px;color:#666;margin-top:8px}
+@media(max-width:520px){
+  .scale-hdr,.item-row{grid-template-columns:1fr repeat(5,36px)}
+  .rank-bar-bg{width:80px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="page-header">
+  <h1>11 Authentic Servant Leadership Competencies</h1>
+  <p>Self-Assessment &nbsp;&middot;&nbsp; Dr. Charlena Miller &nbsp;&middot;&nbsp; College of Business, Doane University</p>
+</div>
+
+<div class="name-row">
+  <label for="sname">Student name:</label>
+  <input type="text" id="sname" placeholder="Enter your full name" autocomplete="off">
+</div>
+
+<div class="instr">
+  For each statement, choose the response that most frequently describes your behavior. Trust your first instinct and avoid overthinking. Your scores calculate automatically as you respond. When you have answered all 40 statements, click <strong>View my results</strong> to see your ranked competency profile, download your personalized report, and open your tracker with your focus areas pre-loaded.
+</div>
+
+<div id="form-area"></div>
+
+<div class="warn" id="warn-box">Please complete all statements and enter your name before viewing results.</div>
+<div class="action-row">
+  <button class="btn-primary" onclick="submitForm()">View my results</button>
+  <button class="btn-sec" onclick="resetForm()">Start over</button>
+</div>
+
+<div class="results" id="results">
+  <p class="results-hdr">Your competency profile</p>
+  <p class="results-sub">Ranked from strongest (1) to lowest (11). Your two development priorities are highlighted.</p>
+  <div id="rank-list"></div>
+  <div class="focus-box" id="focus-box"></div>
+
+  <div class="handoff-box" id="handoff-box">
+    <p class="handoff-title">&#9658; Open your tracker</p>
+    <p class="handoff-sub">Your two development focus competencies have been loaded into your tracker automatically. Tap below to open it and begin logging moments of practice.</p>
+    <div id="tracker-link-area"></div>
+  </div>
+
+  <div style="margin-top:1rem;">
+    <div id="report-link-area"></div>
+    <p class="rpt-hint">Report opens in a new tab. Use File &rarr; Print (Ctrl+P / Cmd+P) and choose "Save as PDF."</p>
+  </div>
+</div>
+</div>
+
+<script>
+var COMPS=[
+  {id:'sa',nm:'Self-Awareness / Internal Moral Processing',df:'Understanding one\'s values, motives, feelings, and thoughts.',
+   why:'Self-awareness is foundational to authentic leadership. Leaders who understand their own values, motivations, and emotional responses make more consistent and ethical decisions and build credibility through congruence between what they say and what they do. Research links self-awareness to higher team trust, stronger organizational commitment, and more effective interpersonal relationships (Neider &amp; Schriesheim, 2011).',
+   tips:['Keep a brief daily reflection journal noting one decision you made and the values that guided it.','Ask a trusted peer or mentor for specific, honest feedback on one leadership behavior each month.','Before important decisions, pause to name the internal pressures or competing interests you feel.','Identify two or three core values you hold and actively test whether your weekly actions align with them.','Practice naming your emotional state before entering high-stakes conversations to reduce reactive behavior.'],
+   items:['I show that I understand others\u2019 strengths and weaknesses.','I am clearly aware of the impact I have on others.','I use my core beliefs to make decisions.','I resist pressure to do things contrary to my beliefs.','I am guided in my actions by internal moral standards.'],div:5},
+  {id:'up',nm:'Unbiased Processing',df:'Includes relevant knowledge and experience in decision making without distorting evidence.',
+   why:'Leaders who engage in unbiased processing gather and weigh information fairly before reaching conclusions. This prevents confirmation bias, strengthens decision quality, and signals to teams that dissenting voices are valued. Research in organizational behavior consistently shows that leaders who actively solicit opposing views make higher-quality decisions and foster more psychologically safe environments (Neider &amp; Schriesheim, 2011).',
+   tips:['Before concluding any significant decision, deliberately list at least two strong arguments against your current position.','Invite one person who typically disagrees with you into key planning conversations.','Develop a simple checklist to verify that you have consulted multiple data sources before acting.','Practice separating data interpretation from data collection by writing down raw findings before drawing conclusions.','Ask a colleague to serve as a devil\'s advocate on proposals before they are finalized.'],
+   items:['I carefully listen to alternative perspectives before reaching a conclusion.','I encourage others to voice opposing points of view.','I objectively analyze relevant data before making a decision.'],div:3},
+  {id:'hu',nm:'Humility',df:'Knowing one\'s limitations and acceptance of mistakes.',
+   why:'Humility in leadership is not weakness; it is the honest acknowledgment that no one person holds all the answers. Humble leaders invite collaboration, create cultures where errors are surfaced early, and model the growth mindset that drives continuous improvement. Studies in the Journal of Applied Psychology link leader humility to higher team learning behavior, retention, and engagement.',
+   tips:['When you make a mistake, name it clearly and specifically to your team rather than allowing it to pass unacknowledged.','Replace defensiveness in feedback conversations with a single clarifying question: what could I do differently?','Actively credit team members by name when sharing successes with others in the organization.','Read or listen to one perspective per month from someone whose background or experience differs significantly from yours.','Set a personal learning goal each semester and share your progress, including setbacks, with at least one colleague.'],
+   items:['I learn from criticism.','I try to learn from the criticism I get from my superior.','I admit my mistakes to my superior.','I learn from the different views and opinions of others.','If people express criticism, I try to learn from it.'],div:5},
+  {id:'co',nm:'Courage',df:'Daring to take risks and challenging conventional models of wisdom.',
+   why:'Courageous leaders act on their convictions even in uncertain or uncomfortable circumstances. Courage allows leaders to challenge outdated assumptions, advocate for necessary changes, and protect their teams from pressures that conflict with core values. Without courage, self-awareness and strong values remain private rather than becoming organizational force.',
+   tips:['Identify one situation each week where you held back an honest perspective and practice articulating it clearly.','Build tolerance for discomfort by gradually volunteering for presentations, facilitations, or decisions that stretch you.','Distinguish principled risk from reckless risk by asking: does this align with my values and serve my team?','Find a mentor who has modeled courageous leadership and ask them to describe a specific time they acted despite uncertainty.','When you notice you are avoiding a difficult conversation, set a 48-hour deadline and prepare for it specifically.'],
+   items:['I take risks even when I am not certain of the support from my manager.','I take risks and do what needs to be done in my view.'],div:2},
+  {id:'au',nm:'Authentic Behavior / Authenticity',df:'Presenting one\'s genuine self and acting in alignment with one\'s values.',
+   why:'Authentic leaders do not perform a role; they lead from who they actually are. This congruence between inner identity and outward behavior builds deep trust, reduces interpersonal friction, and creates organizations where others feel safe to bring their genuine selves to work. Walumbwa et al. (2008) identify authenticity as a core predictor of follower trust, job satisfaction, and organizational citizenship behavior.',
+   tips:['Notice when you adjust your communication style to the point of misrepresenting your actual position and practice reducing that gap.','Share one genuine professional struggle or learning in progress with your team each month.','Before a meeting, set an intention to express your actual perspective at least once, even if it differs from the group.','Review your last three significant decisions and ask whether they reflected your values or external pressure.','Practice vulnerability in low-stakes settings first: name what you find difficult about a task before asking others to do it.'],
+   items:['I am open about my limitations and weaknesses.','I am often touched by the things I see happening around me.','I am prepared to express my feelings even if this might have undesirable consequences.','I show my true feelings to my staff/team members.'],div:4},
+  {id:'ar',nm:'Authentic Relational Orientation',df:'Active process of disclosure and development of trust-based relationships.',
+   why:'Authentic relationships are the infrastructure of leadership. Leaders who invest in genuine, trust-based connections with those they serve experience higher team cohesion, reduced conflict, and greater willingness from colleagues to share critical information. Transparent communication, sharing your reasoning rather than just your conclusions, dramatically increases perceived leader integrity.',
+   tips:['Begin meetings by briefly sharing your current context or priorities so others understand where you are coming from.','Practice finishing one conversation per day by explicitly naming what you valued about the exchange.','Identify one professional relationship that has grown transactional and invest in reconnecting authentically.','When sharing information, include your reasoning process, not just your conclusion, at least once per meeting.','Replace email with a direct conversation for any message that involves ambiguity, tension, or relationship significance.'],
+   items:['I express my ideas and thoughts clearly to others.','I openly share information with others.'],div:2},
+  {id:'em',nm:'Empowerment',df:'Fostering and encouraging others\u2019 development and believing in each individual\'s value.',
+   why:'Empowering leaders multiply their impact by investing in the capacity of others. When leaders provide resources, authority, and development opportunities, team members grow into greater ownership of their work, motivation increases, and organizational capability compounds over time. Research in servant leadership identifies empowerment as one of the strongest predictors of team performance and follower psychological well-being (Van Dierendonck &amp; Nuijten, 2011).',
+   tips:['Identify one task you currently own that a team member could lead with appropriate support and transition it this semester.','Ask each person you work with: what one skill or responsibility would you like to grow into this year?','When someone brings you a problem, respond first with questions that help them arrive at a solution rather than providing the answer.','Provide visible, specific, and timely positive feedback when you observe someone using a strength effectively.','Create a regular forum, even brief, where team members can propose new ideas without fear of rejection.'],
+   items:['I give others the information they need to do their work well.','I encourage others to use their talents.','I help others develop themselves.','I encourage my staff/team members to come up with new ideas.','I give others the authority to make decisions that make work easier for them.','I enable others to solve problems themselves instead of just telling them what to do.','I offer abundant opportunities to learn new skills.'],div:7},
+  {id:'ac',nm:'Accountability',df:'Setting clear expectations and holding others and oneself to account for controllable behavior and outcomes.',
+   why:'Accountability is a form of respect. When leaders hold themselves and others to clear standards, they communicate that each person\'s contribution matters and that the work is worth taking seriously. Servant leaders practice mutual accountability: they do not hold others to standards they exempt themselves from. Research links leader accountability to organizational justice perceptions, team performance, and reduced turnover.',
+   tips:['Establish explicit, measurable expectations at the start of every project or delegation rather than relying on assumed understanding.','Follow up consistently on commitments you have made to others before tracking the commitments of others to you.','When accountability breaks down, address it through curiosity before correction: what got in the way?','Develop a simple personal tracking system for your own commitments to model the behavior you expect from others.','At the end of each significant project, facilitate a structured debrief that names both what worked and what did not, without blame.'],
+   items:['I hold others responsible for the work they carry out.','I hold myself accountable for my performance and the performance of my staff as a whole.','I hold myself and my colleagues responsible for the way we handle a job.'],div:3},
+  {id:'sb',nm:'Standing Back',df:'Giving priority to others\u2019 interests and providing support and credit.',
+   why:'Standing back is one of the most distinctive markers of servant leadership. Leaders who step out of the spotlight to elevate others build extraordinary loyalty and create cultures where contribution is celebrated rather than hoarded. Resisting the pull toward personal recognition is a discipline that, over time, produces teams of people who feel genuinely seen and are motivated to perform at their highest level (Van Dierendonck &amp; Nuijten, 2011).',
+   tips:['Make a habit of attributing ideas and contributions to their originators by name in meetings and written communications.','When something goes well, ask: who made this possible? Name them to others, especially those with more organizational power.','Practice listening in meetings without redirecting the conversation toward your own perspective or experience.','Notice when you feel the urge to seek credit and examine that impulse: what need is it serving?','Look for one opportunity each week to amplify a quieter colleague\'s idea or work to a broader audience.'],
+   items:['I keep myself in the background and give credit to others.','I am not chasing recognition or rewards for the things I do for others.','I enjoy others\u2019 success more than my own.'],div:3},
+  {id:'ia',nm:'Interpersonal Acceptance',df:'Empathy and understanding where people come from.',
+   why:'Leaders who practice interpersonal acceptance create environments where people feel safe to take risks, make mistakes, and grow. Acceptance does not mean approving of all behavior; it means extending empathy and understanding to each person\'s context and history before reaching judgment. Research consistently links leader empathy to employee engagement, psychological safety, and willingness to voice concerns that the organization needs to hear.',
+   tips:['Before responding to a mistake or frustration, ask: what might this person have been navigating that I am not aware of?','Practice active listening in one conversation per day by summarizing what you heard before offering your own perspective.','Identify a colleague with whom you find it difficult to empathize and seek one concrete opportunity to understand their context.','Release one professional grievance this semester by consciously choosing to understand it rather than carry it.','Study the frameworks of psychological safety and share one relevant insight with your team each month.'],
+   items:['I seldom criticize people for the mistakes they have made in their work, whether silently or openly.','I do not maintain a hard attitude towards people who have offended me at work.','I find it easy to forget things that went wrong in the past.'],div:3},
+  {id:'st',nm:'Stewardship',df:'Focusing on the common good above self-interest and acting as a role model.',
+   why:'Stewardship orients leadership toward something larger than individual gain. Steward leaders see their role as temporary guardianship of people, resources, and purpose, responsible for passing on something better than what they inherited. This long-term, common-good orientation is strongly associated with ethical organizational cultures and sustainable performance.',
+   tips:['Identify one organizational resource, relationship, or cultural norm you are responsible for stewarding and define what success looks like over the next year.','Connect your team\'s daily work explicitly to its broader societal or community impact at least once per month.','In decisions that affect resources, ask explicitly: what is the best outcome for the whole, not just for our unit?','Study one example of long-term organizational stewardship and share what you found with a colleague.','Create or strengthen one practice or norm that will benefit your team after you are no longer in your current role.'],
+   items:['I emphasize the importance of focusing on the good of the whole.','I have a long-term vision.','I emphasize the societal responsibility of our work.'],div:3}
+];
+
+var SLABELS=['Strongly disagree','Disagree','Neither','Agree','Strongly agree'];
+var sortedResults=[];
+
+function buildForm(){
+  var fa=document.getElementById('form-area');
+  COMPS.forEach(function(c,ci){
+    var sec=document.createElement('div');
+    sec.className='section';
+    var h='<div class="sec-head"><span class="sec-num">'+(ci+1)+' of 11</span><span class="sec-title">'+c.nm+'</span></div>';
+    h+='<div class="sec-def">'+c.df+'</div>';
+    h+='<div class="scale-hdr"><span></span>';
+    SLABELS.forEach(function(l){h+='<span>'+l+'</span>';});
+    h+='</div>';
+    c.items.forEach(function(item,ii){
+      h+='<div class="item-row"><div class="item-txt">'+item+'</div>';
+      for(var v=1;v<=5;v++){
+        h+='<input type="radio" name="'+c.id+'_'+ii+'" value="'+v+'" onchange="updateScore(\''+c.id+'\')" aria-label="'+item+' \u2014 '+SLABELS[v-1]+'">';
+      }
+      h+='</div>';
+    });
+    h+='<div class="score-row"><span class="score-lbl">Score:</span><span class="score-val blank" id="sv_'+c.id+'">&mdash;</span></div>';
+    sec.innerHTML=h;
+    fa.appendChild(sec);
+  });
+}
+
+function getScore(c){
+  var t=0,a=0;
+  c.items.forEach(function(_,ii){
+    var s=document.querySelector('input[name="'+c.id+'_'+ii+'"]:checked');
+    if(s){t+=parseInt(s.value);a++;}
+  });
+  if(a<c.items.length)return null;
+  return parseFloat((t/c.div).toFixed(2));
+}
+
+function updateScore(cid){
+  var c=COMPS.filter(function(x){return x.id===cid;})[0];
+  var sv=getScore(c);
+  var el=document.getElementById('sv_'+cid);
+  if(sv!==null){el.textContent=sv.toFixed(2);el.classList.remove('blank');}
+}
+
+function submitForm(){
+  var sn=document.getElementById('sname').value.trim();
+  var allOk=true;
+  var scores=[];
+  COMPS.forEach(function(c){
+    var sv=getScore(c);
+    if(sv===null)allOk=false;
+    scores.push({id:c.id,nm:c.nm,df:c.df,why:c.why,tips:c.tips,score:sv});
+  });
+  var w=document.getElementById('warn-box');
+  if(!allOk||!sn){w.style.display='block';return;}
+  w.style.display='none';
+  sortedResults=scores.slice().sort(function(a,b){return b.score-a.score;});
+  showResults(sn);
+}
+
+function showResults(sn){
+  var rl=document.getElementById('rank-list');
+  rl.innerHTML='';
+  var n=sortedResults.length;
+  sortedResults.forEach(function(item,i){
+    var isDev=i>=n-2,isStr=i<3;
+    var barColor=isDev?'#c0441e':isStr?'#0a6642':'#1B3B44';
+    var pct=((item.score/5)*100).toFixed(1);
+    var badge='';
+    if(isStr)badge='<span class="bdg bdg-str">Strength</span>';
+    if(isDev)badge='<span class="bdg bdg-dev">Development focus</span>';
+    rl.innerHTML+='<div class="rank-item"><span class="rank-n">'+(i+1)+'</span><span class="rank-name">'+item.nm+' '+badge+'</span><div class="rank-bar-bg"><div class="rank-bar-fg" style="width:'+pct+'%;background:'+barColor+';"></div></div><span class="rank-score">'+item.score.toFixed(2)+'</span></div>';
+  });
+
+  var f1=sortedResults[n-2],f2=sortedResults[n-1];
+  document.getElementById('focus-box').innerHTML='<p class="focus-title">Your two development priorities this semester</p>'
+    +'<div class="focus-item"><div class="focus-num">1</div><div class="focus-text"><strong>'+f1.nm+'</strong><span>'+f1.df+'</span></div></div>'
+    +'<div class="focus-item"><div class="focus-num">2</div><div class="focus-text"><strong>'+f2.nm+'</strong><span>'+f2.df+'</span></div></div>'
+    +'<p style="font-size:12px;color:#666;margin-top:10px">These competencies are pre-loaded as your focus areas in the tracker below.</p>';
+
+  buildTrackerLink(sn,f1.id,f2.id);
+  buildReportLink(sn);
+
+  var r=document.getElementById('results');
+  r.classList.add('show');
+  r.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ── TRACKER HANDOFF ──
+function buildTrackerLink(sn,fid1,fid2){
+  var trackerHTML=buildTrackerHTML(sn,fid1,fid2);
+  var blob=new Blob([trackerHTML],{type:'text/html'});
+  var url=URL.createObjectURL(blob);
+  var area=document.getElementById('tracker-link-area');
+  area.innerHTML='<a href="'+url+'" target="_blank" class="tracker-btn">Open my ASLC Tracker &rarr;</a>';
+}
+
+function buildTrackerHTML(sn,fid1,fid2){
+  // Inline the full tracker with focus IDs injected
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ASLC Tracker"><meta name="theme-color" content="#1B3B44"><title>ASLC Tracker | Doane University</title>'
+  +'<style>:root{--dark:#1B3B44;--teal:#007474;--gold:#B8860B;--light:#f5f5f3;--white:#fff;--border:#ddd;--text:#1a1a1a;--muted:#666;--focus-bg:#fff8f5;--focus-border:#f5c4b3;--focus-accent:#c0441e;--str-bg:#e0f2ea;--str-accent:#0a6642;--radius:10px}*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Georgia,serif;font-size:15px;color:var(--text);background:var(--light);min-height:100vh;padding-bottom:80px}.top-bar{background:var(--dark);color:#fff;padding:12px 16px 10px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}.top-bar-title{font-size:15px;font-weight:700}.top-bar-sub{font-size:10px;opacity:0.65;margin-top:1px}.url-pill{background:rgba(255,255,255,0.12);border-radius:20px;padding:3px 10px;font-size:10px;opacity:0.8;font-family:monospace}.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--white);border-top:1px solid var(--border);display:flex;z-index:100;padding-bottom:env(safe-area-inset-bottom)}.nav-btn{flex:1;padding:10px 4px 8px;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--muted);font-family:inherit}.nav-btn.active{color:var(--dark)}.nav-icon{font-size:20px;line-height:1}.page{display:none;padding:16px}.page.active{display:block}.card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px}.setup-header{background:var(--dark);color:#fff;border-radius:var(--radius);padding:16px;margin-bottom:16px}.setup-header h2{font-size:16px;font-weight:700;margin-bottom:4px}.setup-header p{font-size:12px;opacity:0.8;line-height:1.5}.comp-item{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-bottom:8px;display:flex;align-items:flex-start;gap:12px;cursor:pointer}.comp-item.focus-area{border-color:var(--focus-accent);background:var(--focus-bg)}.comp-check{width:22px;height:22px;border:2px solid var(--border);border-radius:50%;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:12px}.comp-item.focus-area .comp-check{background:var(--focus-accent);border-color:var(--focus-accent);color:#fff}.comp-info{flex:1}.comp-name{font-size:13px;font-weight:700;color:var(--text)}.comp-def{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.4}.comp-badge{font-size:9px;padding:2px 6px;border-radius:4px;font-weight:700;background:#eee;color:#888;margin-top:4px;display:inline-block}.comp-item.focus-area .comp-badge{background:var(--focus-accent);color:#fff}.focus-limit-note{font-size:12px;color:var(--focus-accent);text-align:center;padding:8px;display:none}.focus-limit-note.show{display:block}.student-banner{background:var(--teal);color:#fff;border-radius:var(--radius);padding:10px 14px;margin-bottom:12px;font-size:13px;display:flex;align-items:center;gap:8px}.log-form{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:16px}.log-form label{font-size:12px;font-weight:700;color:var(--dark);display:block;margin-bottom:6px}.log-form select,.log-form textarea{width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:14px;font-family:inherit;background:var(--white);color:var(--text);margin-bottom:12px;-webkit-appearance:none}.log-form textarea{height:80px;resize:none;line-height:1.5}.btn-log{width:100%;background:var(--dark);color:#fff;border:none;border-radius:8px;padding:13px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}.focus-tag{font-size:10px;padding:2px 7px;border-radius:4px;font-weight:700;background:var(--focus-bg);color:var(--focus-accent);margin-left:6px;vertical-align:middle}.entry-item{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-bottom:8px}.entry-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:4px}.entry-comp{font-size:13px;font-weight:700;color:var(--dark)}.entry-time{font-size:11px;color:var(--muted);white-space:nowrap}.entry-note{font-size:13px;color:#333;line-height:1.5}.entry-delete{background:none;border:none;color:#ccc;font-size:16px;cursor:pointer;padding:0 0 0 6px;flex-shrink:0}.section-label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px}.period-toggle{display:flex;gap:6px;margin-bottom:16px}.period-btn{flex:1;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--white);font-size:13px;font-family:inherit;cursor:pointer;font-weight:700;color:var(--muted)}.period-btn.active{background:var(--dark);color:#fff;border-color:var(--dark)}.stat-bar-wrap{margin-bottom:10px}.stat-bar-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}.stat-bar-name{font-size:12px;color:var(--text);font-weight:700}.stat-bar-count{font-size:12px;font-weight:700;color:var(--dark)}.stat-bar-bg{background:#e8e8e8;border-radius:4px;height:10px;width:100%;overflow:hidden}.stat-bar-fg{height:100%;border-radius:4px}.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}.summary-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:12px;text-align:center}.summary-num{font-size:28px;font-weight:700;color:var(--dark)}.summary-lbl{font-size:11px;color:var(--muted);margin-top:2px}.trend-grid{display:flex;gap:4px;align-items:flex-end;height:60px}.trend-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px}.trend-bar{width:100%;border-radius:3px 3px 0 0;min-height:2px;background:var(--dark)}.trend-bar.focus-wk{background:var(--focus-accent)}.trend-week-lbl{font-size:9px;color:var(--muted)}.reflection-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px}.reflection-week{font-size:13px;font-weight:700;color:var(--dark);margin-bottom:8px}.ref-ta{width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px;font-family:inherit;height:90px;resize:none;line-height:1.5;background:var(--light)}.btn-save-ref{background:var(--teal);color:#fff;border:none;border-radius:6px;padding:8px 18px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:6px}.empty-state{text-align:center;padding:32px 16px;color:var(--muted);font-size:13px}.empty-icon{font-size:36px;margin-bottom:8px}.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#1B3B44;color:#fff;border-radius:20px;padding:10px 20px;font-size:13px;font-weight:700;z-index:999;opacity:0;transition:opacity 0.2s;pointer-events:none;white-space:nowrap}.toast.show{opacity:1}@media(min-width:600px){body{max-width:520px;margin:0 auto;box-shadow:0 0 40px rgba(0,0,0,0.12)}.bottom-nav{max-width:520px;left:50%;transform:translateX(-50%)}}</style></head>'
+  +'<body>'
+  +'<div class="top-bar"><div><div class="top-bar-title">ASLC Tracker</div><div class="top-bar-sub">Doane University &nbsp;&middot;&nbsp; Dr. Charlena Miller</div></div><div class="url-pill">aslc.doane.edu/tracker</div></div>'
+  +'<div id="page-setup" class="page active"><div class="setup-header"><h2>Your focus areas are set</h2><p>Your two development focus competencies have been loaded automatically from your assessment results. You can adjust them here at any time.</p></div><div class="student-banner"><span>&#9733;</span><span>Logged in as: <strong>'+escHtml(sn)+'</strong></span></div><p class="section-label" style="margin-bottom:8px">Tap to toggle focus areas</p><div id="comp-list"></div><div class="focus-limit-note" id="focus-limit-note">You have selected two focus areas. Remove one before adding another.</div></div>'
+  +'<div id="page-log" class="page"><div class="log-form"><label for="log-comp">Competency</label><select id="log-comp"></select><label for="log-note">Brief note <span style="font-weight:400;color:var(--muted)">(what happened?)</span></label><textarea id="log-note" placeholder="Describe the moment you demonstrated this competency..."></textarea><button class="btn-log" onclick="saveEntry()">Log this moment</button></div><p class="section-label">Recent entries</p><div id="recent-list"></div></div>'
+  +'<div id="page-stats" class="page"><div class="period-toggle"><button class="period-btn active" onclick="setPeriod(\'week\',this)">This week</button><button class="period-btn" onclick="setPeriod(\'month\',this)">This month</button><button class="period-btn" onclick="setPeriod(\'all\',this)">All time</button></div><div class="summary-grid" id="summary-grid"></div><p class="section-label">Competency activity</p><div id="stat-bars"></div><p class="section-label" style="margin-top:16px">Weekly trend</p><div class="trend-grid" id="trend-grid"></div><div style="margin-top:20px"><p class="section-label">Weekly reflections</p><div id="reflection-cards"></div></div></div>'
+  +'<nav class="bottom-nav"><button class="nav-btn active" onclick="showPage(\'setup\',this)"><span class="nav-icon">&#9881;</span><span>Setup</span></button><button class="nav-btn" onclick="showPage(\'log\',this)"><span class="nav-icon">&#43;&#9711;</span><span>Log</span></button><button class="nav-btn" onclick="showPage(\'stats\',this)"><span class="nav-icon">&#9636;</span><span>Progress</span></button></nav>'
+  +'<div class="toast" id="toast"></div>'
+  +'<script>'
+  +'var COMPS=[{id:"sa",nm:"Self-Awareness / Internal Moral Processing",df:"Understanding one\'s values, motives, feelings, and thoughts."},{id:"up",nm:"Unbiased Processing",df:"Includes relevant knowledge and experience in decision making without distorting evidence."},{id:"hu",nm:"Humility",df:"Knowing one\'s limitations and acceptance of mistakes."},{id:"co",nm:"Courage",df:"Daring to take risks and challenging conventional models of wisdom."},{id:"au",nm:"Authentic Behavior / Authenticity",df:"Presenting one\'s genuine self and acting in alignment with one\'s values."},{id:"ar",nm:"Authentic Relational Orientation",df:"Active process of disclosure and development of trust-based relationships."},{id:"em",nm:"Empowerment",df:"Fostering and encouraging others\' development and believing in each individual\'s value."},{id:"ac",nm:"Accountability",df:"Setting clear expectations and holding others and oneself to account for controllable behavior and outcomes."},{id:"sb",nm:"Standing Back",df:"Giving priority to others\' interests and providing support and credit."},{id:"ia",nm:"Interpersonal Acceptance",df:"Empathy and understanding where people come from."},{id:"st",nm:"Stewardship",df:"Focusing on the common good above self-interest and acting as a role model."}];'
+  +'var state={focusIds:["'+fid1+'","'+fid2+'"],entries:[],reflections:{}};'
+  +'var currentPeriod="week";'
+  +'function buildSetup(){var cl=document.getElementById("comp-list");cl.innerHTML="";COMPS.forEach(function(c){var isFocus=state.focusIds.indexOf(c.id)!==-1;var div=document.createElement("div");div.className="comp-item"+(isFocus?" focus-area":"");div.onclick=function(){toggleFocus(c.id);};div.innerHTML="<div class=\\"comp-check\\">"+(isFocus?"&#10003;":"")+"</div><div class=\\"comp-info\\"><div class=\\"comp-name\\">"+c.nm+"</div><div class=\\"comp-def\\">"+c.df+"</div>"+(isFocus?"<span class=\\"comp-badge\\">Development focus</span>":"")+"</div>";cl.appendChild(div);});var note=document.getElementById("focus-limit-note");note.className="focus-limit-note"+(state.focusIds.length>=2?" show":"");}'
+  +'function toggleFocus(cid){var idx=state.focusIds.indexOf(cid);if(idx!==-1){state.focusIds.splice(idx,1);}else{if(state.focusIds.length>=2){showToast("Remove a focus area first.");return;}state.focusIds.push(cid);}buildSetup();buildLogSelect();}'
+  +'function buildLogSelect(){var sel=document.getElementById("log-comp");sel.innerHTML="";COMPS.forEach(function(c){var isFocus=state.focusIds.indexOf(c.id)!==-1;var opt=document.createElement("option");opt.value=c.id;opt.textContent=(isFocus?"★ ":"")+c.nm+(isFocus?" (focus)":"");sel.appendChild(opt);});}'
+  +'function saveEntry(){var cid=document.getElementById("log-comp").value;var note=document.getElementById("log-note").value.trim();if(!cid){showToast("Select a competency.");return;}var entry={id:Date.now(),compId:cid,note:note,ts:new Date().toISOString()};state.entries.unshift(entry);document.getElementById("log-note").value="";buildRecentList();showToast("Moment logged!");}'
+  +'function buildRecentList(){var el=document.getElementById("recent-list");var recent=state.entries.slice(0,10);if(recent.length===0){el.innerHTML="<div class=\\"empty-state\\"><div class=\\"empty-icon\\">&#128221;</div>No entries yet. Log your first moment above.</div>";return;}el.innerHTML="";recent.forEach(function(e){var comp=COMPS.filter(function(c){return c.id===e.compId;})[0];var isFocus=state.focusIds.indexOf(e.compId)!==-1;var dt=new Date(e.ts);var timeStr=dt.toLocaleDateString("en-US",{month:"short",day:"numeric"})+" "+dt.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});var div=document.createElement("div");div.className="entry-item";div.innerHTML="<div class=\\"entry-top\\"><div class=\\"entry-comp\\">"+(comp?comp.nm:"Unknown")+(isFocus?"<span class=\\"focus-tag\\">focus</span>":"")+"</div><div style=\\"display:flex;align-items:center;gap:6px;\\"><span class=\\"entry-time\\">"+timeStr+"</span><button class=\\"entry-delete\\" onclick=\\"deleteEntry("+e.id+")\\" aria-label=\\"Delete entry\\">&#10005;</button></div></div>"+(e.note?"<div class=\\"entry-note\\">"+e.note+"</div>":"");el.appendChild(div);});}'
+  +'function deleteEntry(eid){state.entries=state.entries.filter(function(e){return e.id!==eid;});buildRecentList();buildStats();}'
+  +'function setPeriod(p,btn){currentPeriod=p;document.querySelectorAll(".period-btn").forEach(function(b){b.classList.remove("active");});btn.classList.add("active");buildStats();}'
+  +'function filterEntries(p){var now=new Date();return state.entries.filter(function(e){var d=new Date(e.ts);if(p==="week"){var start=new Date(now);start.setDate(now.getDate()-now.getDay());start.setHours(0,0,0,0);return d>=start;}if(p==="month"){return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();}return true;});}'
+  +'function buildStats(){var entries=filterEntries(currentPeriod);var totalFocus=entries.filter(function(e){return state.focusIds.indexOf(e.compId)!==-1;}).length;var sg=document.getElementById("summary-grid");sg.innerHTML="<div class=\\"summary-card\\"><div class=\\"summary-num\\">"+entries.length+"</div><div class=\\"summary-lbl\\">Total moments</div></div><div class=\\"summary-card\\"><div class=\\"summary-num\\" style=\\"color:var(--focus-accent)\\">"+totalFocus+"</div><div class=\\"summary-lbl\\">Focus area moments</div></div>";var counts={};COMPS.forEach(function(c){counts[c.id]=0;});entries.forEach(function(e){if(counts[e.compId]!==undefined)counts[e.compId]++;});var maxCount=Math.max.apply(null,COMPS.map(function(c){return counts[c.id];}))||1;var bars=document.getElementById("stat-bars");if(entries.length===0){bars.innerHTML="<div class=\\"empty-state\\"><div class=\\"empty-icon\\">&#128200;</div>No entries for this period yet.</div>";}else{bars.innerHTML="";var sorted=COMPS.slice().sort(function(a,b){return counts[b.id]-counts[a.id];});sorted.forEach(function(c){var isFocus=state.focusIds.indexOf(c.id)!==-1;var pct=maxCount>0?Math.round((counts[c.id]/maxCount)*100):0;var barColor=isFocus?"var(--focus-accent)":"var(--dark)";var wrap=document.createElement("div");wrap.className="stat-bar-wrap";wrap.innerHTML="<div class=\\"stat-bar-label\\"><span class=\\"stat-bar-name\\">"+c.nm+(isFocus?" &#9733;":"")+"</span><span class=\\"stat-bar-count\\">"+counts[c.id]+"</span></div><div class=\\"stat-bar-bg\\"><div class=\\"stat-bar-fg\\" style=\\"width:"+pct+"%;background:"+barColor+";\\"></div></div>";bars.appendChild(wrap);});}buildTrend();buildReflections();}'
+  +'function getWeekKey(d){var dt=new Date(d);dt.setHours(0,0,0,0);dt.setDate(dt.getDate()-dt.getDay());return dt.toISOString().slice(0,10);}'
+  +'function buildTrend(){var weeks=[];var now=new Date();for(var i=5;i>=0;i--){var d=new Date(now);d.setDate(now.getDate()-now.getDay()-i*7);d.setHours(0,0,0,0);var key=d.toISOString().slice(0,10);var end=new Date(d);end.setDate(d.getDate()+7);var cnt=state.entries.filter(function(e){var dt=new Date(e.ts);return dt>=d&&dt<end;}).length;var lbl=(d.getMonth()+1)+"/"+(d.getDate());weeks.push({key:key,cnt:cnt,lbl:lbl});}var maxW=Math.max.apply(null,weeks.map(function(w){return w.cnt;}))||1;var tg=document.getElementById("trend-grid");tg.innerHTML="";weeks.forEach(function(w){var ht=Math.max(4,Math.round((w.cnt/maxW)*56));var isCur=w.key===getWeekKey(new Date());var wrap=document.createElement("div");wrap.className="trend-bar-wrap";wrap.innerHTML="<div class=\\"trend-bar"+(isCur?" focus-wk":"")+"\\" style=\\"height:"+ht+"px;\\" title=\\""+w.cnt+" entries\\"></div><div class=\\"trend-week-lbl\\">"+w.lbl+"</div>";tg.appendChild(wrap);});}'
+  +'function buildReflections(){var rc=document.getElementById("reflection-cards");rc.innerHTML="";var now=new Date();for(var i=0;i<4;i++){var d=new Date(now);d.setDate(now.getDate()-now.getDay()-i*7);d.setHours(0,0,0,0);var key=d.toISOString().slice(0,10);var end=new Date(d);end.setDate(d.getDate()+7);var cnt=state.entries.filter(function(e){var dt=new Date(e.ts);return dt>=d&&dt<end;}).length;var lbl="Week of "+(d.getMonth()+1)+"/"+(d.getDate())+"/"+d.getFullYear()+" ("+cnt+" moment"+(cnt!==1?"s":"")+" logged)";var saved=state.reflections[key]||"";var card=document.createElement("div");card.className="reflection-card";card.innerHTML="<div class=\\"reflection-week\\">"+lbl+"</div><textarea class=\\"ref-ta\\" id=\\"ref-"+key+"\\">"+saved+"</textarea><button class=\\"btn-save-ref\\" onclick=\\"saveReflection(\'"+key+"\')\\">Save reflection</button>";rc.appendChild(card);}}'
+  +'function saveReflection(key){var ta=document.getElementById("ref-"+key);if(ta)state.reflections[key]=ta.value;showToast("Reflection saved.");}'
+  +'function showPage(pg,btn){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active");});document.querySelectorAll(".nav-btn").forEach(function(b){b.classList.remove("active");});document.getElementById("page-"+pg).classList.add("active");btn.classList.add("active");if(pg==="log")buildRecentList();if(pg==="stats")buildStats();}'
+  +'function showToast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2000);}'
+  +'buildSetup();buildLogSelect();buildRecentList();buildStats();'
+  +'<\/script></body></html>';
+}
+
+function escHtml(str){
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ── REPORT ──
+function buildReportLink(sn){
+  var html=buildReport(sn);
+  var blob=new Blob([html],{type:'text/html'});
+  var url=URL.createObjectURL(blob);
+  var area=document.getElementById('report-link-area');
+  area.innerHTML='<a href="'+url+'" target="_blank" class="rpt-btn">Open my full results report (PDF) &rarr;</a>';
+}
+
+function slabel(sv){return sv>=4.0?'Strong':sv>=3.0?'Developing':'Emerging';}
+function scolor(sv){return sv>=4.0?'#0a6642':sv>=3.0?'#7a5800':'#8b2500';}
+function barHTML(score,color){var pct=((score/5)*100).toFixed(1);return '<div style="background:#e8e8e8;border-radius:4px;height:8px;width:100%;margin:4px 0 8px;"><div style="width:'+pct+'%;height:100%;background:'+color+';border-radius:4px;"></div></div>';}
+
+function buildReport(sn){
+  var today=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+  var n=sortedResults.length;
+  var dev1=sortedResults[n-2],dev2=sortedResults[n-1];
+  var rankRows='';
+  sortedResults.forEach(function(item,i){
+    var isDev=i>=n-2,isStr=i<3;
+    var color=isDev?'#c0441e':isStr?'#0a6642':'#1B3B44';
+    var lbl=isDev?'<span style="background:#fde8e0;color:#8b2500;font-size:10px;padding:2px 6px;border-radius:4px;font-weight:700;margin-left:6px;">DEVELOPMENT FOCUS</span>':isStr?'<span style="background:#e0f2ea;color:#0a5c38;font-size:10px;padding:2px 6px;border-radius:4px;font-weight:700;margin-left:6px;">STRENGTH</span>':'';
+    rankRows+='<tr><td style="padding:6px 8px;font-size:12px;color:#888;">'+(i+1)+'</td><td style="padding:6px 8px;font-size:13px;">'+item.nm+lbl+'</td><td style="padding:6px 8px;width:180px;">'+barHTML(item.score,color)+'</td><td style="padding:6px 8px;font-size:13px;font-weight:700;color:'+color+';text-align:right;">'+item.score.toFixed(2)+'</td></tr>';
+  });
+  var compSections='';
+  sortedResults.forEach(function(item,i){
+    var isDev=i>=n-2,isStr=i<3;
+    var accent=isDev?'#c0441e':isStr?'#0a6642':'#1B3B44';
+    var bg=isDev?'#fff8f5':isStr?'#f0faf5':'#f0f5f5';
+    var tipsToShow=isDev?item.tips:item.tips.slice(0,3);
+    var tipItems=tipsToShow.map(function(t){return '<li style="margin-bottom:6px;">'+t+'</li>';}).join('');
+    var devNote=isDev?'<div style="background:#fff0ec;border:1px solid #f5c4b3;border-radius:6px;padding:10px 14px;margin-top:10px;font-size:12px;color:#8b2500;font-style:italic;">This is a priority development focus this semester. Track daily moments of practice in your tracker app and reflect weekly on your growth.</div>':'';
+    var strNote=isStr?'<div style="background:#eef8f3;border:1px solid #9fd4b8;border-radius:6px;padding:10px 14px;margin-top:10px;font-size:12px;color:#0a5c38;font-style:italic;">This is a strength area for you. Continue to develop it intentionally and look for opportunities to mentor peers in this competency.</div>':'';
+    var devLbl=isDev?'Priority development strategies for this semester':'Development strategies';
+    compSections+='<div style="margin-bottom:28px;"><div style="background:'+bg+';border-left:4px solid '+accent+';border-radius:0 6px 6px 0;padding:10px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:flex-start;"><div><div style="font-size:14px;font-weight:700;color:'+accent+';">'+(i+1)+'. '+item.nm+'</div><div style="font-size:12px;color:#555;margin-top:2px;font-style:italic;">'+item.df+'</div></div><div style="text-align:right;flex-shrink:0;margin-left:12px;"><div style="font-size:18px;font-weight:700;color:'+accent+';">'+item.score.toFixed(2)+'</div><div style="font-size:10px;color:'+scolor(item.score)+';font-weight:700;">'+slabel(item.score)+'</div></div></div>'+barHTML(item.score,accent)+'<div style="margin-top:10px;"><div style="font-size:12px;font-weight:700;color:#1B3B44;margin-bottom:4px;">Why this competency matters</div><p style="font-size:12px;color:#444;line-height:1.7;margin:0;">'+item.why+'</p></div><div style="margin-top:12px;"><div style="font-size:12px;font-weight:700;color:#1B3B44;margin-bottom:6px;">'+devLbl+'</div><ol style="font-size:12px;color:#333;line-height:1.7;margin:0;padding-left:18px;">'+tipItems+'</ol></div>'+devNote+strNote+'</div>';
+  });
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>ASLC Results Report</title><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Georgia,serif;font-size:14px;color:#1a1a1a;background:#fff;line-height:1.6;max-width:820px;margin:0 auto}table{border-collapse:collapse;width:100%}@media print{.noprint{display:none}}</style></head><body>'
+    +'<div style="background:#1B3B44;color:#fff;padding:28px 36px 24px;"><div style="font-size:20px;font-weight:700;margin-bottom:4px;">11 Authentic Servant Leadership Competencies</div><div style="font-size:13px;opacity:0.85;margin-bottom:12px;">Personalized Results Report</div><div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px;"><div><div style="font-size:16px;font-weight:700;">'+escHtml(sn)+'</div><div style="font-size:12px;opacity:0.75;">BUS 496 &nbsp;&middot;&nbsp; College of Business, Doane University &nbsp;&middot;&nbsp; '+today+'</div></div><div style="font-size:11px;opacity:0.7;text-align:right;">Dr. Charlena Miller<br>Assistant Professor of Management</div></div></div>'
+    +'<div style="padding:28px 36px;"><div class="noprint" style="background:#eef5f5;border:1px solid #007474;border-radius:8px;padding:14px 18px;margin-bottom:24px;font-size:13px;color:#1B3B44;"><strong>To save as PDF:</strong> Use File &rarr; Print (or Ctrl+P / Cmd+P), then choose <strong>Save as PDF</strong> as your printer.</div>'
+    +'<div style="font-size:16px;font-weight:700;color:#1B3B44;margin-bottom:4px;">Your competency profile</div><p style="font-size:12px;color:#666;margin-bottom:16px;">Ranked from strongest (1) to lowest (11). Scores range from 1.00 to 5.00.</p>'
+    +'<table style="margin-bottom:24px;"><thead><tr style="border-bottom:2px solid #1B3B44;"><th style="padding:6px 8px;font-size:11px;color:#888;text-align:left;width:30px;">#</th><th style="padding:6px 8px;font-size:11px;color:#888;text-align:left;">Competency</th><th style="padding:6px 8px;font-size:11px;color:#888;width:180px;"></th><th style="padding:6px 8px;font-size:11px;color:#888;text-align:right;width:60px;">Score</th></tr></thead><tbody>'+rankRows+'</tbody></table>'
+    +'<div style="background:#fff8f5;border:1px solid #f5c4b3;border-radius:8px;padding:16px 20px;margin-bottom:32px;"><div style="font-size:14px;font-weight:700;color:#8b2500;margin-bottom:10px;">Your two development priorities this semester</div><div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:8px;"><div style="width:22px;height:22px;border-radius:50%;background:#e07050;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div><div><strong style="font-size:13px;">'+escHtml(dev1.nm)+'</strong><br><span style="font-size:12px;color:#666;">'+escHtml(dev1.df)+'</span></div></div><div style="display:flex;gap:10px;align-items:flex-start;"><div style="width:22px;height:22px;border-radius:50%;background:#e07050;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div><div><strong style="font-size:13px;">'+escHtml(dev2.nm)+'</strong><br><span style="font-size:12px;color:#666;">'+escHtml(dev2.df)+'</span></div></div><p style="font-size:11px;color:#666;margin-top:10px;">These competencies are pre-loaded as your focus areas in the ASLC Tracker app.</p></div>'
+    +'<div style="font-size:16px;font-weight:700;color:#1B3B44;margin-bottom:4px;">Competency explainer and development guide</div><p style="font-size:12px;color:#666;margin-bottom:20px;">Each section describes the competency, explains its research basis, and offers specific development strategies personalized to your score. Your two development priority competencies include all five strategies; other competencies include three.</p>'
+    +compSections
+    +'<div style="background:#f5f5f3;border:1px solid #ddd;border-radius:8px;padding:16px 20px;margin-top:8px;"><div style="font-size:13px;font-weight:700;color:#1B3B44;margin-bottom:8px;">Score interpretation guide</div><table style="font-size:12px;"><tr><td style="padding:4px 8px 4px 0;font-weight:700;color:#0a6642;white-space:nowrap;">4.00&ndash;5.00 &nbsp;Strong</td><td style="padding:4px 0;color:#444;">This competency is a consistent strength. Continue deliberate practice and serve as a resource for peers.</td></tr><tr><td style="padding:4px 8px 4px 0;font-weight:700;color:#7a5800;white-space:nowrap;">3.00&ndash;3.99 &nbsp;Developing</td><td style="padding:4px 0;color:#444;">You demonstrate this competency situationally. Focused practice will move it toward consistent strength.</td></tr><tr><td style="padding:4px 8px 4px 0;font-weight:700;color:#8b2500;white-space:nowrap;">1.00&ndash;2.99 &nbsp;Emerging</td><td style="padding:4px 0;color:#444;">This is a significant growth opportunity. Prioritize it in your development plan this semester.</td></tr></table></div>'
+    +'<div style="margin-top:24px;padding-top:16px;border-top:1px solid #ddd;font-size:10px;color:#888;line-height:1.7;"><strong style="color:#555;">Sources</strong><br>Kiersch, C., &amp; Peters, J. (2017). Leadership from the inside out. <em>Journal of Leadership Education, 16</em>(1), 148&ndash;168.<br>Neider, L. L., &amp; Schriesheim, C. A. (2011). The Authentic Leadership Inventory (ALI). <em>The Leadership Quarterly, 22</em>(6), 1146&ndash;1164.<br>Van Dierendonck, D., &amp; Nuijten, I. (2011). The servant leadership survey. <em>Journal of Business and Psychology, 26</em>(3), 249&ndash;267.</div></div></body></html>';
+}
+
+function resetForm(){
+  document.querySelectorAll('input[type=radio]').forEach(function(r){r.checked=false;});
+  COMPS.forEach(function(c){var el=document.getElementById('sv_'+c.id);el.textContent='\u2014';el.classList.add('blank');});
+  document.getElementById('results').classList.remove('show');
+  document.getElementById('warn-box').style.display='none';
+  document.getElementById('sname').value='';
+  document.getElementById('report-link-area').innerHTML='';
+  document.getElementById('tracker-link-area').innerHTML='';
+  sortedResults=[];
+}
+
+buildForm();
+</script>
+</body>
+</html>
